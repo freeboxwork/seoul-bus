@@ -1,0 +1,22 @@
+# T-Data m, left road width m, right road width m, left skew, right skew, crossing 0 access 1 zebra 2 lights
+# Branches are a game interpretation of the OSM approach bearings, not lane survey.
+147,14.1,0,-0.48,0,2
+386,11.8,5.8,0.096,0.04,2
+642,0,6.6,0,-0.19,2
+870,8.4,6.8,0.52,-0.46,2
+1186,5.2,0,-0.27,0,2
+1590,0,4.2,0,0.53,0
+1830,4.2,0,-0.08,0,0
+1892,14.6,0,-0.28,0,2
+2272,0,0,0,0,1
+2871,12.8,0,0.25,0,1
+6224,10.4,0,-0.66,0,2
+6501,6.2,0,0.32,0,1
+6791,5.2,0,0.18,0,0
+7291,4.25,0,0.14,0,0
+# College and residential access at the lower end of the pedestrian bridge.
+7618.4,4.45,5.67,-0.49,-0.357,1
+# Samil-daero 2-gil crosses the lower street beside the 01B underpass.
+36.7,4.9,4.9,0.58,-0.65,0
+# The outbound turn cuts the corner of a mapped crossing. Reconnect it.
+1227.7,9.4,0,0.02,0,0

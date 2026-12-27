@@ -1,0 +1,305 @@
+서울 01B 남산순환버스 · 자료와 제작 정보
+=========================================
+
+서울의 지형과 노선을 바탕으로 만든 3D 운전 게임입니다. 2026년 12월 23~27일에 수집한 자료를 재구성했습니다. 시뮬레이터의 선형, 경사, 운행 안내는 실제 길 안내나 교통 운용에 사용할 수 없습니다. 아래 제공기관이 게임을 검수하거나 추천한 사실은 없습니다.
+
+노선과 지형
+-----------
+서울특별시 서울교통빅데이터플랫폼 T-Data. 01B 노선 ID 106000004의 첫 순환을 추출했습니다. 정류장 좌표는 도로상으로 옮기고 링크를 평활화했습니다. 연결 정보가 없는 예장주차장 내부는 별도로 설계했습니다.
+노선 정보  https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=53
+버스 구간별 승객수  https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=25
+노선과 정류장  https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=34
+버스 노선링크  https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=57
+공간 링크  https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=63
+버스정류장 정보  https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=64
+
+제한속도는 국토교통부 국가교통정보센터 표준노드링크 2026년 12월 17일 배포본을 바탕으로 적용했습니다. 남산공원길은 서울시 현장 기사를 참고해 시속 20km로 설정했습니다. 예장주차장 내부와 연결 경사로에는 게임에서 정한 속도를 적용했습니다.
+https://www.its.go.kr/nodelink/nodelinkRef
+https://mediahub.seoul.go.kr/archives/2014687
+
+서울특별시 서울 열린데이터광장 서울시 경사도 OA-22241. 서울시 등고선 자료와 표고점으로 5 m 격자와 원경용 격자를 만들어 높이를 보간했습니다. 산길 노면은 커브와 경사에 맞춰 별도로 조정했습니다.
+https://data.seoul.go.kr/dataList/OA-22241/F/1/datasetView.do
+
+서울특별시 정원도시국 조경과 2026 서울시 가로수 위치정보 OA-23040. 수종과 좌표를 추출하고 보행로, 교차로와 승하차 공간을 확보하도록 위치를 조정하거나 제외했습니다. 산림과 화단에는 연출용 식재도 포함합니다.
+https://data.seoul.go.kr/dataList/OA-23040/S/1/datasetView.do
+
+도로와 건물
+-----------
+© OpenStreetMap contributors · Open Database License 1.0 (ODbL)
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+Geofabrik 대한민국 추출본 2026-12-22
+https://download.geofabrik.de/asia/south-korea.html
+건물 외곽선, 가로망, 공원, 교차로, 보행로와 지형지물을 추출하고 단순화해 지역 좌표로 변환했습니다. OSM에서 가공한 데이터베이스 부분은 동일한 ODbL 1.0으로 제공합니다. 가공된 기계 판독용 자료는 웹판의 data 폴더에 있습니다. footprints.json, sideways.json, walk-surfaces.json, one-way.json, mapped_nodes.json, landmarks.json, parks.json, exits.json, silhouettes.json, neighbourhood.bin, ridge-osm.bin 등에서 OSM 기반 자료를 확인할 수 있습니다. plots.json에는 겹침을 정리한 외곽선과 층 구분을 기록했습니다. OSM의 일방통행과 보행로 태그가 없는 구간의 폭은 도로 종류와 유효 공간을 고려해 조정했습니다. 다른 기관의 고유 원자료와 게임 코드의 권리는 구분됩니다.
+
+건물 보완용 자료  Qian Shi et al. (2023), Zenodo 8174931, CC BY 4.0
+https://doi.org/10.5281/zenodo.8174931
+https://creativecommons.org/licenses/by/4.0/
+Overture Maps Foundation 2026-12-16.0 건물 테마에서 위 출처에 해당하는 외곽선을 골라 투영, 잘라내기, 중복 제거, 단순화, 양자화했습니다. additional.json과 ridge-east.bin에 별도 보관했습니다.
+https://docs.overturemaps.org/attribution/
+
+서울특별시 건축물대장 표제부 OA-22424 중구·용산구 자료, 소상공인시장진흥공단 상가(상권)정보 20260930. 도로 주변 일부 건축물의 규모와 용도 추정에 이용했습니다. 간판과 상호는 연출용입니다.
+https://data.seoul.go.kr/dataList/OA-22424/S/1/datasetView.do
+https://www.data.go.kr/data/15083033/fileData.do
+
+남산예장공원과 지하 승차장 공간 구성 참고
+https://mediahub.seoul.go.kr/archives/2001900
+https://www.junggu.seoul.kr/chief/file/estimation_2023_3.pdf#page=58
+
+남산공원 안내센터 정면과 남측순환로 주변 환경 참고
+https://mediahub.seoul.go.kr/archives/2016149
+https://mediahub.seoul.go.kr/archives/2016116
+공원 시설 모델은 도로망과 건물 윤곽을 바탕으로 재구성했습니다. 지붕, 내부 설비, 벤치, 경사면 계단, 일부 보행 동선, 조경은 게임을 위해 설계한 형태입니다. 차도와 겹친 정상길 쉼터는 길 옆으로 옮겼습니다. 같은 남측순환로를 중복해서 그리지 않도록 OSM의 차량용 도로 세 구간을 T-Data 기반 도로로 대체했습니다.
+
+남산연결안전데크와 주변 자생수종 참고
+https://news.seoul.go.kr/env/archives/563332
+https://mediahub.seoul.go.kr/archives/2014693
+https://www.nongsaro.go.kr/portal/ps/psz/psza/contentSub.ps?cntntsNo=204999&menuId=PS04103
+공식 발표의 데크 길이 460m와 현장 사진을 기준으로 왼쪽 산책로를 모델링했습니다. 데크 구간의 정확한 폭, 구조와 난간의 규격, 나무별 수량과 위치, 판재 색은 경사와 통행 여건에 맞춘 추정입니다. 안내 사진을 게임의 표면에 사용하지 않았습니다.
+
+장충단로와 소파로 일대
+https://www.sewu.ac.kr/sewu/intro/campus01.do
+https://www.sewu.ac.kr/sewu/intro/campus03.do
+https://www.ssyenc.com/kr/business/domestic/view/954?category=prjgbn_architecture&category_sub=prjgbnsub_hotel&page=1
+https://www.gansam.com/works/work.php?idx=2181&ptype=view
+https://www.banyantreeclub.com/web/kr/offer/view.asp?idx=668&sort=eventgift
+대학의 배치와 호텔 외관에 관한 자료입니다. 장충단로 호텔은 2010년 리모델링 이후의 모습을 바탕으로 했습니다. 이후 진행된 공사나 2026년 현장 변화는 반영하지 않았습니다. 건물 세부 비례, 교정과 출입로, 비탈면과 수목을 주행 시야에 맞게 조정했습니다.
+
+나무와 풀
+https://www.jkila.org/archive/view_article?pid=jkila-50-2-41
+https://landscapeplants.oregonstate.edu/plants/quercus-mongolica
+https://trees.umn.edu/korean-maple-acer-pseudosieboldianum
+https://www.bris.go.kr/portal/book/childIlustbkDetailPopup.do?ilustbkNo=25&menuId=114
+서울 남산의 신갈나무림 연구와 수종별 사진 자료를 참고해 신갈나무, 어린 신갈나무, 당단풍나무와 가는잎그늘사초를 만들었습니다. 남산 숲속의 개체별 수량과 위치, 잎과 열매의 크기, 개화와 단풍 시기는 게임에서 구별하기 쉽게 연출했습니다.
+
+https://www.ares.gangwon.kr/gwares/living_culture/historical/native?articleSeq=27501
+https://www.kogl.or.kr/recommend/recommendDivView.do?division=img&recommendIdx=33768
+https://encykorea.aks.ac.kr/Article/E0025155
+비비추의 잎 모양과 꽃차례를 참고했습니다. 수종별 자료는 소스의 docs/수종.md에 정리했습니다. 자료 사진은 형태를 연구하는 데 사용했습니다. 게임에 보이는 잎과 꽃은 입체 모형과 셰이더로 그립니다. 수종의 생김새를 살리면서 잎, 꽃과 풀의 크기는 작은 화면에서도 보이도록 조절했습니다.
+
+소파로 46과 남산의 야경
+----------------------
+서울특별시교육청교육연구정보원은 옛 남산어린이회관의 건축 기록과 최근 사진을 참고했습니다. OpenStreetMap 1171251555의 조정 외곽선과 지형 표본을 이용해 본관과 저층부의 레벨을 맞췄습니다. 두 돔의 곡률, 창의 개수, 계단, 외벽, 화단과 244475343 진입로까지의 연결부는 게임용으로 복원했습니다. 현재 실내 구조나 실제 시설 운영을 나타내지 않습니다.
+https://futureheritage.seoul.go.kr/futureHeritageMeet/futureHeritage/view.do?htNo=2381
+https://kia.or.kr/data/works.php?code=works&idx=15765&page=13&ptype=view
+https://www.ehistory.go.kr/view/photo?mediadtl=3032&mediaid=17&mediasrcgbn=BK
+https://note.com/ken_79/n/n68cb9824471c
+https://www.openstreetmap.org/way/1171251555
+
+남산서울타워의 야간 조명과 산책로 사진을 참고했습니다. 밤하늘과 달의 위치, 타워의 푸른빛, 점등한 창과 난간 조명은 게임 연출입니다. 실제 시각, 날씨나 대기질을 조회하지 않습니다.
+https://mediahub.seoul.go.kr/archives/2006963
+https://mediahub.seoul.go.kr/archives/2006856
+https://mediahub.seoul.go.kr/archives/2017389
+
+퇴계로 가로수와 남산 소나무 수형 비교에 참고한 기록·사진
+https://www.junggu.seoul.kr/news/content.do?cid=697496026&cmsid=16207&mode=view
+https://mediahub.seoul.go.kr/archives/2000489
+https://mediahub.seoul.go.kr/archives/2014030
+https://plants.ces.ncsu.edu/plants/pinus-densiflora/
+서울경관기록화 사업 2009·2020, 서울특별시. 서울연구데이터서비스, 서울연구원. 공공누리 제1유형, CC BY 4.0
+https://data.si.re.kr/node/44249
+https://data.si.re.kr/photo/04X00310dc1000
+https://data.si.re.kr/photo/06x08302dc60000
+https://data.si.re.kr/photo/06x08101dd10000
+https://data.si.re.kr/node/65064#photo-rights
+https://creativecommons.org/licenses/by/4.0/
+별도 가로수 비교 페이지의 거리 사진 4장은 서울특별시의 서울경관기록화 사업 사진입니다. 해당 페이지에 서울연구원 원본 링크, 촬영 시기, 이용 조건과 변형 내용을 표시했습니다. 게임에는 직접 모델링한 수목을 사용합니다.
+
+퇴계로 자전거길과 식재대는 양송이 시민기자의 2021년 현장 기록과 아래 OpenStreetMap 구간을 참고했습니다.
+https://mediahub.seoul.go.kr/archives/2000489
+https://www.openstreetmap.org/way/785130598
+https://www.openstreetmap.org/way/781985793
+https://www.openstreetmap.org/way/219696193
+https://www.openstreetmap.org/way/218773869
+https://www.openstreetmap.org/way/1455497345
+게임에서는 다섯 구간을 골라 차도 바깥에 보도, 자전거길, 난간과 식재대를 만들었습니다. 정확한 시종점과 폭, 도색, 식물과 시설물의 구성을 추정했습니다.
+
+충무로역 5번 출구와 주변 건물의 낮·밤 사진은 형태를 살펴보는 자료로만 사용했습니다.
+https://pix10.agoda.net/hotelImages/734672/0/a4bee81d3b7d8fc38703865f57a5d7c9.jpg?ce=2&s=1024x768
+https://cdn.4travel.jp/img/tcs/t/tips/pict/src/198/010/src_19801053.jpg?updated_at=1728516514
+https://www.travelated.com/south-korea/seoul-city/homes-stay-myeongdong
+https://www.openstreetmap.org/way/1011334111
+https://www.openstreetmap.org/way/759410270
+https://www.openstreetmap.org/way/759410271
+https://www.openstreetmap.org/way/219696192
+건물 창문, 출구와 화단 치수, 일부 층고와 차선 구성은 추정했습니다.
+https://mediahub.seoul.go.kr/archives/194292
+https://mediahub.seoul.go.kr/archives/2019267
+
+시각 자료와 프로그램
+--------------------
+캐릭터와 구조물의 모델링 참고도는 사용자가 제공한 스타일 시안과 ImageGen으로 준비했습니다. 시민과 기사 12명의 3D 모델과 골격, 동작은 Tripo Studio로 생성해 게임에 맞춰 조정했습니다. 나무, 풀, 도로 모듈, 전기버스, 정류장과 주요 시설은 별도 제작했습니다.
+
+풍경과 소리
+------------
+벚꽃과 구름, 보행로와 도로의 표면 무늬, 차체 도장, 가게 내부와 창문, 전망대의 안내판은 게임용으로 그려 제작했습니다. 건물 내부, 빛의 방향과 날씨 변화, 정류장 주변을 걸을 수 있는 범위는 연출을 위한 구성입니다. 로딩 화면과 메뉴의 배경은 이 게임에서 촬영했습니다.
+배경음악 ‘Namsan Breeze’와 01B 효과음은 Sound로 생성한 원음을 편집해 사용했습니다. 차량과 실내, 도심과 공원, 비 소리는 주행 상태와 문이 열리는 정도, 카메라 위치에 따라 달라집니다.
+하차 요청음은 서울 시내버스의 전자벨을 참고해 Sound로 제작한 두 음의 효과음입니다.
+8개 정류장의 한국어와 영어 안내 방송은 Fish Audio로 합성했습니다. 서울 시내버스의 안내 순서를 참고해 게임의 순환 경로에 맞춰 대본을 작성했습니다.
+https://www.nocutnews.co.kr/news/378037
+https://www.nseoultower.co.kr/eng/visit/traffic.asp
+주행 알림에는 Sound로 제작한 짧은 안내음과 두 번 울리는 경고음을 사용했습니다.
+메뉴와 구간 결과에는 Sound로 만든 스위치, 전기 모터, 금속 배지, 별 소리를 편집해 사용했습니다. 획득한 별과 기록에 따라 효과음이 달라집니다.
+
+01B 차량과 실내
+비교 화면의 사진 Namsan Seoul Tower bus stop crop.png는 Starfishprimo가 2026년 4월 24일 촬영한 원본입니다. CC BY 4.0으로 공개된 이 사진은 비교 자료에만 수록했습니다.
+https://commons.wikimedia.org/wiki/File:Namsan_Seoul_Tower_bus_stop_crop.png
+https://creativecommons.org/licenses/by/4.0/
+차체 색과 무늬는 사진 및 사용자가 제공한 측면 자료를 참고해 다시 그렸습니다. 객실과 기사석은 우진산전의 아폴로 1100 소개 자료를 참고했습니다. 승객석 13개, 운전 시점, 차축 간격과 문의 위치는 게임용으로 조정했습니다. 특정 차량의 도장이나 좌석 배치를 실측한 결과와 차이가 있습니다.
+https://www.wjis.co.kr/kr/business/apollo1100.php
+https://mediahub.seoul.go.kr/archives/2006801
+
+Poly Haven · CC0 1.0. 표면 재질의 일부 채널을 골라 크기 조정 후 WebP로 변환했습니다.
+https://polyhaven.com/license
+https://polyhaven.com/a/asphalt_04
+https://polyhaven.com/a/jolcham_oak_bark_01
+https://polyhaven.com/a/concrete_pavement_02
+https://polyhaven.com/a/leafy_grass
+https://polyhaven.com/a/mossy_rock
+
+Three.js와 meshoptimizer 디코더는 MIT, Pretendard Variable은 SIL Open Font License 1.1을 사용합니다. 웹판 licenses 폴더와 휴대용 HTML의 제작 정보에 각 통지문을 수록했습니다.
+
+──────────────────────
+
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+──────────────────────
+
+MIT License
+
+Copyright (c) 2016-2026 Arseny Kapoulkine
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+──────────────────────
+
+Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard),
+with Reserved Font Name Pretendard.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.

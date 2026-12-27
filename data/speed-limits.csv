@@ -1,0 +1,13 @@
+# 01B. Start in original center.csv metres, km/h. Keep independent of pavement/zone transitions.
+# ITS MOCT_LINK 2026-12-17, in travel direction. See docs/01B-speed-limits.md.
+0,30
+35.34,50
+2877.04,40
+# Namsan park entrance and shared one-way road to Sowol-ro.
+3093.43,20
+6215.82,50
+7002.43,40
+7305.55,30
+# Game-only connector and underground terminal after the last surveyed road point.
+7850.003,20
+7913,15
