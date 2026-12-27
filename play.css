@@ -241,6 +241,7 @@ body[data-ready=error] .beat{display:none}
  --glass:linear-gradient(115deg,#0a1121f7,#141f32ed 82%,#172137f0);
  --rim:inset 0 0 0 1px #ecf6ff26,0 6px 22px #03091b34;
  --safe-top:env(safe-area-inset-top,0px);--safe-left:env(safe-area-inset-left,0px);--safe-right:env(safe-area-inset-right,0px);
+ --safe-bottom:env(safe-area-inset-bottom,0px);
  --top:max(var(--gap),env(safe-area-inset-top));
  --left:max(var(--gap),env(safe-area-inset-left));
  --right:max(var(--gap),env(safe-area-inset-right));
@@ -514,6 +515,7 @@ kbd{display:inline-flex;align-items:center;justify-content:center;font:684 .898e
  #head{--guide:10.2px}
  #head #stop.long{font-size:1.039em;letter-spacing:-.055em}
 }
+#head.driverSide #badges{left:max(var(--left),var(--side-clear))}
 /* Reserve the real rearview mirror while looking out of the cab.
    On narrow phones fold the map only during passenger exchange. */
 #head.cabin[data-mirror=row] #next{max-width:calc(var(--mirror-left) - var(--left))}
