@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Crect width='56' height='56' rx='14' fill='%23ffc214'/%3E%3Crect x='11' y='9' width='34' height='37' rx='7' fill='%231a2025'/%3E%3Cpath fill='%23ffc214' d='M15 17h26v15H15zM17 36h5v4h-5zM34 36h5v4h-5z'/%3E%3C/svg%3E">
 <link rel="preload" as="image" type="image/webp" fetchpriority="high" href="assets/line-arrival.webp">
-<link rel="stylesheet" href="play.css?v=c87d148aba7d"></head>
+<link rel="stylesheet" href="play.css?v=5cfafb5bd463"></head>
 <body>
 <canvas id="play" aria-label="01B 남산순환버스 3차원 주행 화면" tabindex="0"></canvas>
 <div id="head" hidden>
@@ -58,6 +58,10 @@
   <div class="steer"><button data-hold="left" aria-label="왼쪽 조향"></button><button data-hold="right" aria-label="오른쪽 조향"></button></div>
   <div class="pedals"><button data-hold="back">후진</button><button data-hold="brake">제동</button><button data-hold="gas">가속</button></div>
  </div>
+</div>
+<div id="driveNotices">
+ <div id="pedestrianAlert" role="alert" aria-atomic="true" hidden></div>
+ <div id="autoQuality" role="status" aria-live="polite" aria-atomic="true" hidden></div>
 </div>
 <div id="veil" hidden></div>
 <section id="drawer" role="dialog" aria-modal="true" hidden aria-label="운행 메뉴"></section>
@@ -104,5 +108,5 @@
   </div>
  </div>
 </div>
-<script type="module" src="drive.js?v=1f40f3728c09"></script>
+<script type="module" src="drive.js?v=ea54b5c54912"></script>
 </body></html>

@@ -495,6 +495,49 @@ kbd{display:inline-flex;align-items:center;justify-content:center;font:684 .898e
  #head{--guide:10.2px}
  #head #stop.long{font-size:1.039em;letter-spacing:-.055em}
 }
+/* The station announcement keeps its own position, sound and lifetime.
+   This strip also works when the driving HUD is replaced by a door camera. */
+#driveNotices{
+ position:fixed;z-index:2;pointer-events:none;left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));
+ bottom:max(15vh,calc(84px + env(safe-area-inset-bottom)));display:flex;justify-content:center;
+ font-size:clamp(13px,min(1.09vw,1.91vh),26px);line-height:1.28;text-align:center;color:#fff;font-weight:710;
+ font-variant-numeric:tabular-nums;word-break:keep-all
+}
+#driveNotices>div{
+ display:flex;align-items:center;gap:.6em;padding:.68em 1.02em .68em .82em;border-radius:.47em;
+ border:1px solid #f6da6b80;background:linear-gradient(110deg,#1a2740fa,#10192df7);
+ box-shadow:0 .22em .94em #060d1e55;animation:noticeIn .18s ease-out
+}
+#autoQuality::before{
+ content:'';width:1.18em;height:1.04em;flex:none;background:var(--gold);
+ clip-path:polygon(0 67%,25% 67%,25% 100%,37% 100%,37% 34%,62% 34%,62% 100%,75% 100%,75% 0,100% 0,100% 100%,0 100%)
+}
+#driveNotices #pedestrianAlert{
+ background:linear-gradient(110deg,#982f29fa,#671d2af7);border-color:#ff9980;
+ font-size:1.1em;font-weight:800
+}
+#pedestrianAlert::before{
+ content:'!';display:grid;place-items:center;width:1.26em;height:1.26em;border-radius:50%;
+ color:#831d19;background:#fff3d0;font-weight:900
+}
+@keyframes noticeIn{from{opacity:.35;transform:translateY(.32em)}}
+@media(pointer:coarse),(max-width:760px){
+ #driveNotices{bottom:calc(max(15px,env(safe-area-inset-bottom)) + clamp(48px,7vw,70px) + 67px);font-size:12px}
+ #driveNotices>div{padding:.55em .84em}
+}
+@media(max-width:590px) and (max-aspect-ratio:11/10), (max-width:590px) and (min-height:551px){
+ #driveNotices{bottom:calc(max(15px,env(safe-area-inset-bottom)) + 126px)}
+ body:has(#driveNotices>:not([hidden])) #head:not(.traveller) #alert{bottom:calc(max(15px,env(safe-area-inset-bottom)) + 168px)}
+}
+#head.serving+#driveNotices{bottom:max(12vh,calc(62px + env(safe-area-inset-bottom)))}
+#lobby:not([hidden])~#driveNotices{top:max(14px,env(safe-area-inset-top));bottom:auto}
+@media(max-aspect-ratio:102/100){
+ #lobby[data-view=home]:not([hidden])~#driveNotices{top:calc(max(6vh,env(safe-area-inset-top)) + clamp(83px,min(24vw,15vh),172px))}
+ #lobby:not([hidden]):not([data-view=home])~#driveNotices{
+  justify-content:flex-end;top:max(4.5vh,env(safe-area-inset-top));
+  left:max(32vw,104px);right:max(5vw,env(safe-area-inset-right));font-size:clamp(10.5px,3vw,13px)
+ }
+}
 #alert:not([hidden]){animation:notify .23s ease-out}
 #badges>span:not([hidden]){animation:badgeIn .241s ease-out}
 #speeding.over{animation:overspeed 1.14s ease-in-out infinite alternate}
