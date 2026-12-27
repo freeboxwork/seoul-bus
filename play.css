@@ -9,6 +9,13 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(
 button:active{transform:scale(.972)}button:disabled{cursor:default;opacity:.32}
 svg{display:block;flex:none}button svg,a svg{pointer-events:none}
 [hidden]{display:none!important}
+/* One in-game motion preference covers CSS, JS and the lobby camera. */
+:root[data-reduced] *,:root[data-reduced] *::before,:root[data-reduced] *::after{animation:none!important;transition:none!important}
+:root[data-reduced] .glint::after{opacity:0}
+@media (hover:none),(pointer:coarse){
+ :is(#lobby,#drawer,#head) :is(button:enabled,a):active{scale:.96}
+ :is(#lobby,#drawer,#head) :is(button:enabled,a):active:not(.driveChoice){filter:brightness(1.21)}
+}
 #play{display:block;width:100%;height:100%;touch-action:none;outline:none}
 #loading,#head,#veil{position:fixed;inset:0}
 #loading{display:flex;align-items:center;z-index:10;transition:opacity .32s;background-color:#0b1525;overflow:hidden;padding:max(4vh,env(safe-area-inset-top)) max(6vw,env(safe-area-inset-left)) max(5vh,env(safe-area-inset-bottom))}
@@ -71,7 +78,6 @@ body[data-ready=error] #loading .lineLogo{font-size:clamp(9px,1.55vw,17px)}
  #loading{padding-block:4vh}
  #loading .service,.loading-status{font-size:11px}
 }
-@media(prefers-reduced-motion:reduce){#loading,.progress i,.progress span{transition:none}}
 #loading .service span{color:#f3f6fb}
 #loading .progress span,#loading .progress i{box-shadow:0 0 .75em #ffcf372b}
 #loading .loading-status{font-weight:598}
@@ -107,21 +113,18 @@ body[data-ready=error] #loading .lineLogo{font-size:clamp(9px,1.55vw,17px)}
 .beat i:nth-child(2){animation-delay:.18s}.beat i:nth-child(3){animation-delay:.36s}
 @keyframes beat{0%,70%,100%{opacity:.25}30%{opacity:1}}
 body[data-ready=error] .beat{display:none}
-@media(prefers-reduced-motion:reduce){.ride{transition:none}}
-@media(prefers-reduced-motion:no-preference){
- .ride-body{animation:ride-bob .92s ease-in-out infinite}
- .ride-bus b{animation:ride-wheel .8s linear infinite}
- .ride u{animation:ride-petal 3.3s linear infinite}
- .ride u:nth-of-type(2){animation-duration:2.7s;animation-delay:-1.1s;bottom:calc(var(--bus)*.29)}
- .ride u:nth-of-type(3){animation-duration:3.9s;animation-delay:-2.4s;bottom:calc(var(--bus)*.05)}
- .glint::after{opacity:1;animation:glint 2.4s cubic-bezier(.4,0,.6,1) infinite}
- @keyframes ride-bob{0%,100%{transform:none}32%{transform:translateY(-3.2%) rotate(-.35deg)}66%{transform:translateY(-.800%) rotate(.25deg)}}
- @keyframes ride-wheel{to{transform:rotate(1turn)}}
- @keyframes ride-petal{0%{opacity:0;transform:translate(calc(var(--bus)*1.45),calc(var(--bus)*-.24)) rotate(0)}18%{opacity:.95}
-  50%{transform:translate(calc(var(--bus)*.32),calc(var(--bus)*-.36)) rotate(190deg)}80%{opacity:.8}100%{opacity:0;transform:translate(calc(var(--bus)*-.85),calc(var(--bus)*.04)) rotate(410deg)}}
- @keyframes glint{0%{transform:translateX(-110%)}80%,100%{transform:translateX(400%)}}
-}
-@media(min-aspect-ratio:13/10) and (prefers-reduced-motion:no-preference){
+.ride-body{animation:ride-bob .92s ease-in-out infinite}
+.ride-bus b{animation:ride-wheel .8s linear infinite}
+.ride u{animation:ride-petal 3.3s linear infinite}
+.ride u:nth-of-type(2){animation-duration:2.7s;animation-delay:-1.1s;bottom:calc(var(--bus)*.29)}
+.ride u:nth-of-type(3){animation-duration:3.9s;animation-delay:-2.4s;bottom:calc(var(--bus)*.05)}
+.glint::after{opacity:1;animation:glint 2.4s cubic-bezier(.4,0,.6,1) infinite}
+@keyframes ride-bob{0%,100%{transform:none}32%{transform:translateY(-3.2%) rotate(-.35deg)}66%{transform:translateY(-.800%) rotate(.25deg)}}
+@keyframes ride-wheel{to{transform:rotate(1turn)}}
+@keyframes ride-petal{0%{opacity:0;transform:translate(calc(var(--bus)*1.45),calc(var(--bus)*-.24)) rotate(0)}18%{opacity:.95}
+ 50%{transform:translate(calc(var(--bus)*.32),calc(var(--bus)*-.36)) rotate(190deg)}80%{opacity:.8}100%{opacity:0;transform:translate(calc(var(--bus)*-.85),calc(var(--bus)*.04)) rotate(410deg)}}
+@keyframes glint{0%{transform:translateX(-110%)}80%,100%{transform:translateX(400%)}}
+@media(min-aspect-ratio:13/10){
  #loading::before{animation:arrival 14s ease-out both}
  @keyframes arrival{from{transform:scale(1.032)}to{transform:scale(1)}}
 }
@@ -335,11 +338,18 @@ kbd{display:inline-flex;align-items:center;justify-content:center;font:684 .898e
 #head.cabin #alert{top:max(24%,calc(var(--top) + 6.15em))}
 #head #alert.warn{background:linear-gradient(100deg,#852d2af5,#57252ced);border-color:#ff886a}
 #busy{z-index:9;top:46%;background:#0e1c32ee;box-shadow:0 15px 80px #060e213b}
-#mini,#stats{position:absolute;right:var(--right);top:calc(var(--top) + var(--pad) + 1.14em)}
+#readouts{position:absolute;right:var(--right);top:calc(var(--top) + var(--pad) + 1.14em);display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+#mini,#stats{position:relative}
 #head #mini{width:clamp(167px,min(17vw,30.3vh),375px);overflow:hidden;padding:.32em;background:#0b1422f2}
 #mini svg{width:100%;height:auto;border-radius:.17em}
 #mini::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 2.69em #0209195e;pointer-events:none}
 #stats{padding:.762em 1.086em;line-height:1.74;font-size:.842em;color:#f8fcff;font-weight:626;letter-spacing:0}
+#head #stats.compact{font-size:11px;line-height:1.45;padding:5px 2em 5px .78em;white-space:nowrap;min-width:68px;text-align:right;border-radius:6px}
+#head #stats.compact:has([aria-expanded=true]){font-size:10.5px;text-align:left}
+#statToggle{position:absolute;inset:-5px 0;display:flex;align-items:center;justify-content:flex-end;padding-right:.55em;border-radius:6px;touch-action:manipulation}
+#statToggle svg{width:1em;height:1em;color:var(--sun)}
+#statToggle[aria-expanded=true] svg{transform:rotate(180deg)}
+#statToggle:active{background:#ffdb6529}
 #touch{display:none;touch-action:none}
 #laneStatus{display:inline-flex;align-items:center;white-space:nowrap;gap:.46em;position:relative;overflow:hidden}
 #laneStatus svg,.blinkers svg{width:1.27em;fill:#79ffac;opacity:.35}
@@ -400,7 +410,6 @@ kbd{display:inline-flex;align-items:center;justify-content:center;font:684 .898e
  .gate>div{font-size:12px}
  .serving #action{font-size:12px}
 }
-@media(prefers-reduced-motion:reduce){.gate>div i::after{transition:none}}
 #stopPin{--pin:#ffda59;position:absolute;top:0;left:0;pointer-events:none;display:flex;align-items:center;gap:.34em;line-height:1.06;white-space:nowrap;padding:.35em .63em .37em .5em;border-radius:.29em;background:#0c1729f2;border:1px solid #ffdc737a;box-shadow:0 .18em .7em #09101948;font-size:clamp(16px,min(1.57vw,2.92vh),32px);color:white;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 #stopPin strong{font-weight:790}
 #stopPin svg{color:var(--pin);width:1.07em;height:1.07em}
@@ -425,7 +434,6 @@ kbd{display:inline-flex;align-items:center;justify-content:center;font:684 .898e
  #head #help{display:none}
  #shortcuts [data-cmd=route],#shortcuts [data-cmd=aisle],#shortcuts [data-cmd=photo]{display:none}
  #next{max-width:calc(100vw - var(--left) - var(--right) - 14em)}
- #stats{font-size:11px}
  #head #mini{width:143px}
  #stop.long{font-size:1.17em}
  #head #external{font-size:11px}
@@ -446,7 +454,7 @@ kbd{display:inline-flex;align-items:center;justify-content:center;font:684 .898e
  #shortcuts{top:calc(var(--top) + 5.643em)}
  #badges{top:calc(var(--top) + 5.64em);flex-wrap:wrap;max-width:calc(100vw - 184px)}
  #badges>span{font-size:1em;padding:.57em .854em}
- #head #mini,#stats{top:calc(var(--top) + 6.93em + var(--pad))}
+ #readouts{top:calc(var(--top) + 6.93em + var(--pad))}
  #head #mini{width:131px}
  #head #external{padding:.5em .743em}
  #external b{font-size:1.83em}
@@ -458,7 +466,6 @@ kbd{display:inline-flex;align-items:center;justify-content:center;font:684 .898e
 }
 @media(max-width:430px){
  #head{--driveKey:44px}
- #stats{font-size:10.5px}
 }
 @media(max-width:385px){
  #head{--driveGap:5px;--driveKey:40px}
@@ -472,7 +479,6 @@ kbd{display:inline-flex;align-items:center;justify-content:center;font:684 .898e
 @media(max-height:550px) and (min-aspect-ratio:11/10){
  #head{--guide:11.5px;--top:max(9px,env(safe-area-inset-top));--bottom:11px;--pad:31px}
  #head #mini{width:127px}
- #head #stats{font-size:10px}
  #head:not(.serving) #action{max-width:45%;white-space:normal;line-height:1.15}
  #head #external{padding:.56em .73em}
 }
@@ -482,21 +488,19 @@ kbd{display:inline-flex;align-items:center;justify-content:center;font:684 .898e
 @media(max-height:550px) and (max-width:590px) and (min-aspect-ratio:11/10){
  #head #shortcuts{top:var(--top)}
  #head #next{max-width:calc(100vw - var(--left) - var(--right) - 13em)}
- #head #mini,#head #stats{top:calc(var(--top) + var(--pad) + 1.14em)}
+ #readouts{top:calc(var(--top) + var(--pad) + 1.14em)}
  #head:not(.serving) #action{left:50%;right:auto;transform:translateX(-50%);max-width:calc(100vw - 2 * (var(--left) + 2 * var(--driveKey) + var(--driveGap) + 16px))}
 }
 @media(max-width:349px), (max-width:530px) and (max-height:550px) and (min-aspect-ratio:11/10){
  #head{--guide:10.2px}
  #head #stop.long{font-size:1.039em;letter-spacing:-.055em}
 }
-@media(prefers-reduced-motion:no-preference){
- #alert:not([hidden]){animation:notify .23s ease-out}
- #badges>span:not([hidden]){animation:badgeIn .241s ease-out}
- #speeding.over{animation:overspeed 1.14s ease-in-out infinite alternate}
- @keyframes notify{from{opacity:.04;transform:translate(-50%,-.674em)}}
- @keyframes badgeIn{from{opacity:.1;transform:translateY(-.46em)}}
- @keyframes overspeed{100%{box-shadow:0 0 0 .079em white,0 0 .26em #ff3333e0}}
-}
+#alert:not([hidden]){animation:notify .23s ease-out}
+#badges>span:not([hidden]){animation:badgeIn .241s ease-out}
+#speeding.over{animation:overspeed 1.14s ease-in-out infinite alternate}
+@keyframes notify{from{opacity:.04;transform:translate(-50%,-.674em)}}
+@keyframes badgeIn{from{opacity:.1;transform:translateY(-.46em)}}
+@keyframes overspeed{100%{box-shadow:0 0 0 .079em white,0 0 .26em #ff3333e0}}
 
 #veil{background:linear-gradient(90deg,transparent,#09141842 60%,#09141887);z-index:3}
 #drawer[data-mode=road]{position:fixed;z-index:4;right:max(env(safe-area-inset-right),var(--gap));top:max(env(safe-area-inset-top),var(--gap));width:clamp(350px,31vw,471px);max-width:calc(100% - var(--gap)*2);max-height:calc(100dvh - 2 * var(--gap) - env(safe-area-inset-top) - env(safe-area-inset-bottom));padding:23px 23px 20px;background:linear-gradient(153deg,#1a283df7,#0a1425fa);border-radius:9px;box-shadow:0 22px 68px #0004;border:1px solid #eff0d92e;backdrop-filter:blur(23px);overflow-y:auto;overscroll-behavior:contain}
@@ -749,9 +753,6 @@ input[type=checkbox]{accent-color:var(--gold);width:18px;height:18px;cursor:poin
  #drawer .routeFig .map{max-height:12.1em}
  .routeStops .stops button{font-size:.928em}
 }
-@media(prefers-reduced-motion:reduce){
- .sheet,.pauseScene *{animation:none!important;transition:none!important}
-}
 
 /* Traveller. Scarce screen space goes to one stop and a context action. */
 #head.traveller>:not(#rideHUD,#alert){display:none!important}
@@ -801,20 +802,18 @@ input[type=checkbox]{accent-color:var(--gold);width:18px;height:18px;cursor:poin
 .rideTips kbd{min-width:1.68em;height:1.69em}
 .rideTips:has(kbd){padding:.435em .86em}
 .rideBar button,.rideTools button{transition:background-color .16s,color .16s,filter .15s}
-@media (prefers-reduced-motion:no-preference){
- .rideAction:enabled:active,.rideBar button:enabled:active{transform:scale(.966)}
- .rideTips:not([hidden]){animation:rideIn .28s ease-out both}
- .farePass:not([hidden]){animation:passIn .34s cubic-bezier(.2,1.2,.4,1) both,passOut .3s 2.78s ease-in forwards}
- .farePass:not([hidden]) .passCard{animation:passTap .52s ease-out both}
- .farePass:not([hidden]) .passMark{animation:passMark .36s .2s cubic-bezier(.2,1.6,.4,1) both}
- .payPin:not([hidden]):not(.edge) i{animation:passPulse 1.3s ease-in-out infinite}
- @keyframes passIn{from{opacity:0;translate:0 -.8em}to{opacity:1;translate:0 0}}
- @keyframes passOut{to{opacity:0;translate:0 -.5em}}
- @keyframes passTap{from{translate:-1.5em .5em;rotate:-12deg}60%{translate:.22em 0;rotate:2deg}to{translate:0 0;rotate:0deg}}
- @keyframes passMark{from{scale:0;opacity:0}to{scale:1;opacity:1}}
- @keyframes passPulse{50%{scale:1.45;opacity:.62}}
- @keyframes rideIn{from{opacity:0;translate:0 .39em}to{opacity:1;translate:0 0}}
-}
+.rideAction:enabled:active,.rideBar button:enabled:active{transform:scale(.966)}
+.rideTips:not([hidden]){animation:rideIn .28s ease-out both}
+.farePass:not([hidden]){animation:passIn .34s cubic-bezier(.2,1.2,.4,1) both,passOut .3s 2.78s ease-in forwards}
+.farePass:not([hidden]) .passCard{animation:passTap .52s ease-out both}
+.farePass:not([hidden]) .passMark{animation:passMark .36s .2s cubic-bezier(.2,1.6,.4,1) both}
+.payPin:not([hidden]):not(.edge) i{animation:passPulse 1.3s ease-in-out infinite}
+@keyframes passIn{from{opacity:0;translate:0 -.8em}to{opacity:1;translate:0 0}}
+@keyframes passOut{to{opacity:0;translate:0 -.5em}}
+@keyframes passTap{from{translate:-1.5em .5em;rotate:-12deg}60%{translate:.22em 0;rotate:2deg}to{translate:0 0;rotate:0deg}}
+@keyframes passMark{from{scale:0;opacity:0}to{scale:1;opacity:1}}
+@keyframes passPulse{50%{scale:1.45;opacity:.62}}
+@keyframes rideIn{from{opacity:0;translate:0 .39em}to{opacity:1;translate:0 0}}
 /* Where the bus is. The sheet stays on the right in every phase. */
 .rideMap{position:absolute;right:var(--right);top:calc(var(--top) + var(--pad) + 1.14em);width:clamp(236px,min(25vw,44vh),470px);padding:.62em;display:grid;gap:.56em}
 .rideMap header,.rideMap footer{display:flex;align-items:center;justify-content:space-between;gap:.7em;padding:0 .3em}
@@ -1020,6 +1019,13 @@ svg.map{display:block;background:#101b2c url('assets/line-atlas.webp') center/co
 .driveChoice.chosen::before{opacity:1;transform:scaleX(1)}
 .driveChoice.chosen::after{opacity:1;transform:translateX(0) rotate(45deg)}
 #lobby .driveChoice:active{transform:translateX(.32em) scale(.974)}
+@media (hover:none),(pointer:coarse){
+ #lobby .driveChoice,#lobby .driveChoice::before,#lobby .driveChoice::after{transition-duration:.08s}
+ #lobby .driveChoice:active{transform:translateX(.32em)}
+ .frontUtility>*:active,.returnTo:active,.journeySky:active{color:var(--beam)}
+ .shiftStage:active{background:var(--beam);color:#101c34}
+ .stationLine h3,.tripTitle{animation:legIn .21s ease-out}
+}
 .awardIcon{display:block;fill:#bccff325;stroke:#e5ecffc2;stroke-width:1.35;stroke-linejoin:round;width:1.21em;height:1.21em}
 .awardIcon.awarded{fill:#ffcf38;stroke:#ffe374;filter:drop-shadow(0 .09em .2em #ffad251f)}
 .merit{position:absolute;right:4.9vw;top:5.3vh;display:flex;align-items:center;gap:.43em;
@@ -1227,46 +1233,43 @@ svg.map{display:block;background:#101b2c url('assets/line-atlas.webp') center/co
  .legMedals{padding:.63em 0}
  .resultStage h3{font-size:2.56em}
 }
-@media(prefers-reduced-motion:no-preference){
- @keyframes shotFade{from{opacity:.57;transform:scale(1.014)}}
- @keyframes gridArrive{from{opacity:0;translate:-1.36em 0}to{opacity:1;translate:0}}
- @keyframes gainStar{0%{transform:scale(.21) rotate(-25deg);opacity:0}64%{transform:scale(1.33)}100%{transform:scale(1);opacity:1}}
- @keyframes rankSet{
-  0%{opacity:0;transform:scale(1.64) rotate(-10deg)}
-  20%{opacity:1;transform:scale(1.36) rotate(-5deg)}
-  40%{transform:scale(.86);filter:brightness(1.8)}
-  59%{transform:scale(1.09);filter:brightness(1.15)}
-  78%{transform:scale(.975)}
-  100%{transform:scale(1)}
- }
- @keyframes rankRing{
-  from{opacity:.95;transform:scale(.68)}
-  to{opacity:0;transform:scale(1.35)}
- }
- @keyframes pointHit{
-  0%{scale:1}
-  28%{scale:1.08;color:var(--metal);text-shadow:0 0 .25em var(--edge)}
-  100%{scale:1}
- }
- @keyframes rankLight{from{opacity:0}40%{opacity:.75}}
- @keyframes recordGlow{
-  0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 transparent)}
-  42%{transform:scale(1.2);filter:drop-shadow(0 0 .25em #ffd23f) brightness(1.34)}
- }
- .personal svg{animation:recordGlow .63s var(--record) ease-out}
- .finishRank .rankBadge{animation:rankSet .6s calc(var(--impact) - .24s) ease-in-out backwards}
- .finishRank:not([data-rank="none"]) .shieldArea::after{
-  content:'';position:absolute;inset:0 12%;border-radius:50%;opacity:0;z-index:-1;
-  border:.1em solid var(--metal);box-shadow:0 0 .7em var(--edge),inset 0 0 .55em var(--metal);
-  animation:rankRing .44s var(--impact) ease-out
- }
- .finishRank:not([data-rank="none"]) .shieldArea::before{animation:rankLight .55s calc(var(--impact) - .22s) backwards}
- .scoreDigits[aria-hidden] strong{animation:pointHit .36s var(--impact) ease-out}
- .finishRank:not([data-rank="none"]) .personal{animation:gridArrive .33s var(--impact) ease-out backwards}
- .frontTitle,.resultStage{animation:gridArrive .47s cubic-bezier(.22,.73,.18,1) both}
- .resultStage .awarded{animation:gainStar .37s var(--star) ease-out both}
+@keyframes shotFade{from{opacity:.57;transform:scale(1.014)}}
+@keyframes gridArrive{from{opacity:0;translate:-1.36em 0}to{opacity:1;translate:0}}
+@keyframes gainStar{0%{transform:scale(.21) rotate(-25deg);opacity:0}64%{transform:scale(1.33)}100%{transform:scale(1);opacity:1}}
+@keyframes rankSet{
+ 0%{opacity:0;transform:scale(1.64) rotate(-10deg)}
+ 20%{opacity:1;transform:scale(1.36) rotate(-5deg)}
+ 40%{transform:scale(.86);filter:brightness(1.8)}
+ 59%{transform:scale(1.09);filter:brightness(1.15)}
+ 78%{transform:scale(.975)}
+ 100%{transform:scale(1)}
 }
-@media(prefers-reduced-motion:reduce){#lobby *,#lobby ::after,#lobby ::before{animation:none!important;transition:none!important}}
+@keyframes rankRing{
+ from{opacity:.95;transform:scale(.68)}
+ to{opacity:0;transform:scale(1.35)}
+}
+@keyframes pointHit{
+ 0%{scale:1}
+ 28%{scale:1.08;color:var(--metal);text-shadow:0 0 .25em var(--edge)}
+ 100%{scale:1}
+}
+@keyframes rankLight{from{opacity:0}40%{opacity:.75}}
+@keyframes recordGlow{
+ 0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 transparent)}
+ 42%{transform:scale(1.2);filter:drop-shadow(0 0 .25em #ffd23f) brightness(1.34)}
+}
+.personal svg{animation:recordGlow .63s var(--record) ease-out}
+.finishRank .rankBadge{animation:rankSet .6s calc(var(--impact) - .24s) ease-in-out backwards}
+.finishRank:not([data-rank="none"]) .shieldArea::after{
+ content:'';position:absolute;inset:0 12%;border-radius:50%;opacity:0;z-index:-1;
+ border:.1em solid var(--metal);box-shadow:0 0 .7em var(--edge),inset 0 0 .55em var(--metal);
+ animation:rankRing .44s var(--impact) ease-out
+}
+.finishRank:not([data-rank="none"]) .shieldArea::before{animation:rankLight .55s calc(var(--impact) - .22s) backwards}
+.scoreDigits[aria-hidden] strong{animation:pointHit .36s var(--impact) ease-out}
+.finishRank:not([data-rank="none"]) .personal{animation:gridArrive .33s var(--impact) ease-out backwards}
+.frontTitle,.resultStage{animation:gridArrive .47s cubic-bezier(.22,.73,.18,1) both}
+.resultStage .awarded{animation:gainStar .37s var(--star) ease-out both}
 
 /* The bus occupies the right half of the live stage preview. The title,
    stop selector, map and launch button share one left-hand baseline. */
@@ -1409,14 +1412,12 @@ svg.map{display:block;background:#101b2c url('assets/line-atlas.webp') center/co
  .legRecord span{font-size:.9em}
  .legRecord span b{font-size:1.44em}
 }
-@media(prefers-reduced-motion:no-preference){
- @keyframes traceLeg{from{stroke-dashoffset:1}}
- @keyframes legIn{from{opacity:.35;transform:translateX(.26em)}}
- @keyframes tabIn{from{opacity:.7;transform:translateY(.25em)}}
- .challengeTitle h3,.legJourney,.legConditions{animation:legIn .24s ease-out}
- .selectedLeg{stroke-dasharray:1 1;animation:traceLeg .44s cubic-bezier(.26,.6,.24,1)}
- .challengeLegs button[aria-pressed=true]{animation:tabIn .2s ease-out}
-}
+@keyframes traceLeg{from{stroke-dashoffset:1}}
+@keyframes legIn{from{opacity:.35;transform:translateX(.26em)}}
+@keyframes tabIn{from{opacity:.7;transform:translateY(.25em)}}
+.challengeTitle h3,.legJourney,.legConditions{animation:legIn .24s ease-out}
+.selectedLeg{stroke-dasharray:1 1;animation:traceLeg .44s cubic-bezier(.26,.6,.24,1)}
+.challengeLegs button[aria-pressed=true]{animation:tabIn .2s ease-out}
 
 /* The practice controls live inside the paused game, above the real cab. */
 #veil[data-mode=tutorial]{background:#040d1fb3;backdrop-filter:blur(5px) saturate(.88)}
@@ -1509,22 +1510,20 @@ svg.map{display:block;background:#101b2c url('assets/line-atlas.webp') center/co
 .practiceTop{transform:translateX(calc(180px + var(--lane-shift,0px)))}
 .stalkLeft,.stalkRight{fill:#ffde56;opacity:0;filter:drop-shadow(0 0 4px #ffd74f)}
 .lesson[data-signal="-1"] .stalkLeft,.lesson[data-signal="1"] .stalkRight{opacity:1}
-@media(prefers-reduced-motion:no-preference){
- .lesson{animation:lessonEnter .23s ease-out}
- .practiceTop{transition:transform .72s cubic-bezier(.38,.02,.31,1)}
- .lessonDoors{transition:transform .4s ease}
- .doorsOpen .lessonPerson{transition:transform .92s ease .45s,opacity .24s linear 1.2s}
- .practiceCoach{transition:transform 1s ease-in-out}
- .cruising .practiceCoach{transform:translateX(29%)}
- .cruising .asphalt{animation:asphalt .52s linear infinite}
- .cruising .ride-bus b{animation:ride-wheel .52s linear infinite}
- .lanePaint{animation:markings 1.12s linear infinite}
- .lesson[data-signal="-1"] .stalkLeft,.lesson[data-signal="1"] .stalkRight{animation:lessonBlink .75s steps(1,end) infinite}
- @keyframes asphalt{to{stroke-dashoffset:84}}
- @keyframes markings{to{stroke-dashoffset:-44}}
- @keyframes lessonBlink{50%{opacity:.25}}
- @keyframes lessonEnter{from{opacity:0;transform:translateY(.75em)}}
-}
+.lesson{animation:lessonEnter .23s ease-out}
+.practiceTop{transition:transform .72s cubic-bezier(.38,.02,.31,1)}
+.lessonDoors{transition:transform .4s ease}
+.doorsOpen .lessonPerson{transition:transform .92s ease .45s,opacity .24s linear 1.2s}
+.practiceCoach{transition:transform 1s ease-in-out}
+.cruising .practiceCoach{transform:translateX(29%)}
+.cruising .asphalt{animation:asphalt .52s linear infinite}
+.cruising .ride-bus b{animation:ride-wheel .52s linear infinite}
+.lanePaint{animation:markings 1.12s linear infinite}
+.lesson[data-signal="-1"] .stalkLeft,.lesson[data-signal="1"] .stalkRight{animation:lessonBlink .75s steps(1,end) infinite}
+@keyframes asphalt{to{stroke-dashoffset:84}}
+@keyframes markings{to{stroke-dashoffset:-44}}
+@keyframes lessonBlink{50%{opacity:.25}}
+@keyframes lessonEnter{from{opacity:0;transform:translateY(.75em)}}
 @media(max-aspect-ratio:13/10) and (min-height:501px){
  #drawer[data-mode=tutorial]{font-size:clamp(13px,min(3.52vw,2.04vh),24px)}
  .lesson{width:min(26em,92vw);display:flex;flex-direction:column;align-items:stretch;padding:0 1.28em}

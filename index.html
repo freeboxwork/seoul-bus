@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Crect width='56' height='56' rx='14' fill='%23ffc214'/%3E%3Crect x='11' y='9' width='34' height='37' rx='7' fill='%231a2025'/%3E%3Cpath fill='%23ffc214' d='M15 17h26v15H15zM17 36h5v4h-5zM34 36h5v4h-5z'/%3E%3C/svg%3E">
 <link rel="preload" as="image" type="image/webp" fetchpriority="high" href="assets/line-arrival.webp">
-<link rel="stylesheet" href="play.css?v=be90d158202c"></head>
+<link rel="stylesheet" href="play.css?v=c87d148aba7d"></head>
 <body>
 <canvas id="play" aria-label="01B 남산순환버스 3차원 주행 화면" tabindex="0"></canvas>
 <div id="head" hidden>
@@ -41,8 +41,15 @@
   <div class="gate rear"><div><span class="gate-mark" aria-hidden="true"></span><span>뒷문 하차</span><strong id="outCount"></strong><i></i></div></div>
  </section>
  <div id="alert" role="status" aria-live="polite" hidden></div>
- <button id="mini" class="dark" aria-label="순환 노선도 크게 보기" data-cmd="route" hidden></button>
- <div id="stats" class="dark" hidden></div>
+ <div id="readouts">
+  <button id="mini" class="dark" aria-label="순환 노선도 크게 보기" data-cmd="route" hidden></button>
+  <div id="stats" class="dark" hidden>
+   <span id="statFps"></span><span id="statDetails"></span>
+   <button id="statToggle" aria-label="주행 수치" aria-controls="statDetails" aria-expanded="false" hidden>
+    <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"/></svg>
+   </button>
+  </div>
+ </div>
  <div id="touch">
   <div class="blinkers">
    <button data-cmd="turnLeft" aria-label="왼쪽 방향지시등" aria-pressed="false"><svg viewBox="0 0 24 18" aria-hidden="true"><path d="M11 1 1 9l10 8v-4h11V5H11Z"/></svg></button>
@@ -97,5 +104,5 @@
   </div>
  </div>
 </div>
-<script type="module" src="drive.js?v=7fb7f046755e"></script>
+<script type="module" src="drive.js?v=1f40f3728c09"></script>
 </body></html>
