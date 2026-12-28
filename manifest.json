@@ -356,12 +356,12 @@
     "sha256": "f56fcb1959b91c801f6ef1e91e40b67a08e9d83224c45b871a1fa6d93ba3289e"
   },
   "drive.js": {
-    "bytes": 5271586,
-    "sha256": "dcb47548a51c4ffb40d7a223421657a185352ce7145aed66a2c0d9a90d159138"
+    "bytes": 5271814,
+    "sha256": "656571812c7a337e936c2d58d9ff5674636594667c9933958371ac96efb18617"
   },
   "index.html": {
     "bytes": 9560,
-    "sha256": "0b7ebe7faf053d77851c0021c77b3bbc5295b81accb1da2746c9138aead44597"
+    "sha256": "8c4a254a8fccd67a0cf0683b66ed1cc9e295580a75b8132e62ffe48bc48d3f21"
   },
   ".nojekyll": {
     "bytes": 0,
