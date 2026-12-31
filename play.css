@@ -1748,11 +1748,6 @@ svg.map{display:block;background:#101b2c url('assets/line-atlas.webp') center/co
 .newsGlyph svg{width:1.42em;height:1.42em}
 .newsList h3{font-size:1.075em;margin:0 0 .23em;line-height:1.34;font-weight:785}
 .newsList p{font-size:.94em;color:#c4d0e4;line-height:1.48;text-wrap:pretty;margin:0;font-weight:510}
-.newsKeys,.newsKeys span{display:flex;align-items:center}
-.newsKeys{margin-top:.65em;gap:.45em 1.5em;flex-wrap:wrap;font-size:.87em;color:#e3ecf9;font-weight:650}
-.newsKeys span{gap:.44em}
-.newsKeys :is(small,b){color:#aab8d3;font-size:.9em;font-weight:500}
-.newsKeys kbd{font:inherit;font-size:.93em;line-height:1.7;letter-spacing:0;min-width:1.94em;padding:0 .51em;text-align:center;background:#ffffff10;color:#fff;border:1px solid #aabcd274;border-bottom-width:2px;border-radius:.35em}
 .updateNotice footer{flex:none;display:flex;align-items:center;justify-content:space-between;gap:1em;border-top:1px solid #d7e3ff30;background:#090f1d52;padding:1em var(--gutter)}
 .updateNotice label{display:flex;align-items:center;gap:.65em;min-height:44px;position:relative;font-size:.96em;cursor:pointer;color:#d2dcef;font-weight:620}
 .updateNotice input{position:absolute;opacity:0;width:1.32em;height:1.32em;margin:0;cursor:pointer}
@@ -1773,7 +1768,7 @@ svg.map{display:block;background:#101b2c url('assets/line-atlas.webp') center/co
  .newsPoster h2{font-size:1.78em}
  .newsStamp time{display:none}
  .newsList li{padding:.86em 0;gap:.74em}
- .newsList p{font-size:.965em}.newsKeys{gap:.42em .95em}
+ .newsList p{font-size:.965em}
  .newsOK{width:7.2em}
  .updateNotice footer{padding:.78em var(--gutter)}.newsClose{right:.5em;top:.5em;min-width:36px;min-height:36px}
 }
