@@ -297,9 +297,6 @@ body[data-ready=error] .beat{display:none}
 #badges>span{font-size:.949em;line-height:1.17;padding:.521em .883em;font-weight:688}
 #badges #pilot,#badges #bell,#badges #signal{display:flex;align-items:center;gap:.463em}
 #badges #pilot{color:#a5f5d6}
-#badges #roadHint{color:#ffe179;font-weight:780;white-space:nowrap}
-#badges #roadHint[data-kind=gap]{color:#ffd69c;background:linear-gradient(110deg,#5b3619f5,#331d12ea)}
-#badges #signal{white-space:nowrap}
 #pilot::before,#signal i{content:"";display:block;width:.655em;height:.655em;border-radius:50%;background:currentColor;box-shadow:0 0 .573em #68f9c754}
 #signal i{background:var(--lamp);box-shadow:0 0 9px var(--lamp)}
 #badges #bell{background:linear-gradient(110deg,#c23936,#962731);box-shadow:inset 0 0 0 1px #ffb8a557,0 5px 19px #27191f29}
@@ -519,18 +516,6 @@ kbd{display:inline-flex;align-items:center;justify-content:center;font:684 .898e
  #head #stop.long{font-size:1.039em;letter-spacing:-.055em}
 }
 #head.driverSide #badges{left:max(var(--left),var(--side-clear))}
-/* On short windscreens keep the FPS chip beside the glass. Opening the
-   details must not cover the lane or the blind spot in the lower lens. */
-#head.roadGlass #stats.compact:has([aria-expanded=true]){margin-right:var(--kerb-clear)}
-@media(max-height:690px){
- #head.roadGlass #stats:not(.compact){margin-right:var(--kerb-clear)}
-}
-@media(max-height:400px),(orientation:portrait) and (max-height:650px){
- #head.roadGlass #stats.compact{margin-right:var(--kerb-clear)}
-}
-@media(max-height:334px) and (min-aspect-ratio:11/10){
- #head.roadGlass #mini{width:min(127px,32vh)}
-}
 /* Reserve the real rearview mirror while looking out of the cab.
    On narrow phones fold the map only during passenger exchange. */
 #head.cabin[data-mirror=row] #next{max-width:calc(var(--mirror-left) - var(--left))}

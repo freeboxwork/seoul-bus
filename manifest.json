@@ -71,10 +71,6 @@
     "bytes": 1165210,
     "sha256": "602ce9c522ad009cb5ae30309566f131634bc2cd3213554d4e8a69b87e80f890"
   },
-  "assets/sound/01B-Student.mp3": {
-    "bytes": 10703,
-    "sha256": "51fc291fab2c7ce553575506fc855fcd75905d148f2ac00d4632dd6150ec466d"
-  },
   "assets/sound/Namsan-Breeze.mp3": {
     "bytes": 2072468,
     "sha256": "f10fc13548dc1d331c7b270056be6ed88b7a5cad41bd284048c1db5411acb857"
@@ -224,8 +220,8 @@
     "sha256": "dffca02ad96c47e749ea618b857fb1dd84f10795b51344164caf3ae73a3dc08a"
   },
   "licenses/NOTICE.txt": {
-    "bytes": 14438,
-    "sha256": "1396fa79689217d726481b7c3f5de8951a5662d95898779601f2545030922d4c"
+    "bytes": 14401,
+    "sha256": "ca0356a9a1b34256146fb34aba4f080dbda0b808b3877698dde7dd5b1b62d241"
   },
   "licenses/Three.txt": {
     "bytes": 1081,
@@ -240,8 +236,8 @@
     "sha256": "b04538c9abec39a3db75108cf0af0fd9c77032fe8aa2cf38345b4d250e98e38e"
   },
   "licenses/CREDITS.txt": {
-    "bytes": 21223,
-    "sha256": "c282b1f754e6b07ba3e1fdd0e8c2ef8558981549bceb704201dac706544ca234"
+    "bytes": 21186,
+    "sha256": "0b93d0cce905488ca1b1f2342217884ad63f278191870ba7ea70bc16777f77ad"
   },
   "assets/assembly.mjs": {
     "bytes": 3725505,
@@ -340,8 +336,8 @@
     "sha256": "ffc0192a1e8efe1f8a31af1e719e49a300d0fcf1a48adef75f3a4cea3f3ea972"
   },
   "play.css": {
-    "bytes": 117925,
-    "sha256": "228d9ad657fd0b2d32ffaf4c9d111473211fe2ba3024a2ddb68474f21680925c"
+    "bytes": 117143,
+    "sha256": "547e77071de1f8200b100903c58c76e6602a8148ca8c8cd9018ca415654a36e4"
   },
   "assets/line-arrival.webp": {
     "bytes": 622186,
@@ -360,12 +356,12 @@
     "sha256": "f56fcb1959b91c801f6ef1e91e40b67a08e9d83224c45b871a1fa6d93ba3289e"
   },
   "drive.js": {
-    "bytes": 5284280,
-    "sha256": "6083294236733998a6f3a1d9a80d3d12bc64cd2b0494375922a9f51e4fce3ae5"
+    "bytes": 5271814,
+    "sha256": "656571812c7a337e936c2d58d9ff5674636594667c9933958371ac96efb18617"
   },
   "index.html": {
     "bytes": 9560,
-    "sha256": "8e64f0af629d5e7e7eebfc2f5a2c7edd429cce46e18bd529fc20a69b22258d1f"
+    "sha256": "8c4a254a8fccd67a0cf0683b66ed1cc9e295580a75b8132e62ffe48bc48d3f21"
   },
   ".nojekyll": {
     "bytes": 0,
