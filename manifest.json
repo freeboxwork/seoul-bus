@@ -71,6 +71,10 @@
     "bytes": 1165210,
     "sha256": "602ce9c522ad009cb5ae30309566f131634bc2cd3213554d4e8a69b87e80f890"
   },
+  "assets/sound/01B-Student.mp3": {
+    "bytes": 10703,
+    "sha256": "51fc291fab2c7ce553575506fc855fcd75905d148f2ac00d4632dd6150ec466d"
+  },
   "assets/sound/Namsan-Breeze.mp3": {
     "bytes": 2072468,
     "sha256": "f10fc13548dc1d331c7b270056be6ed88b7a5cad41bd284048c1db5411acb857"
@@ -105,7 +109,7 @@
   },
   "data/cycleways.csv": {
     "bytes": 311,
-    "sha256": "020a4932aa9c8d64c88c79e75deb1ee5182cabfe593852e9f73664238dc6e3f1"
+    "sha256": "ceddad118d8041c2821b70a0f81537fe6f970a9e1cef8fa60ea54508f96f7f96"
   },
   "data/speed-limits.csv": {
     "bytes": 408,
@@ -220,8 +224,8 @@
     "sha256": "dffca02ad96c47e749ea618b857fb1dd84f10795b51344164caf3ae73a3dc08a"
   },
   "licenses/NOTICE.txt": {
-    "bytes": 14401,
-    "sha256": "ca0356a9a1b34256146fb34aba4f080dbda0b808b3877698dde7dd5b1b62d241"
+    "bytes": 14438,
+    "sha256": "1396fa79689217d726481b7c3f5de8951a5662d95898779601f2545030922d4c"
   },
   "licenses/Three.txt": {
     "bytes": 1081,
@@ -236,12 +240,12 @@
     "sha256": "b04538c9abec39a3db75108cf0af0fd9c77032fe8aa2cf38345b4d250e98e38e"
   },
   "licenses/CREDITS.txt": {
-    "bytes": 21186,
-    "sha256": "0b93d0cce905488ca1b1f2342217884ad63f278191870ba7ea70bc16777f77ad"
+    "bytes": 21223,
+    "sha256": "c282b1f754e6b07ba3e1fdd0e8c2ef8558981549bceb704201dac706544ca234"
   },
   "assets/assembly.mjs": {
-    "bytes": 3725505,
-    "sha256": "7386b6fb151607f2ede0ab783a56d4ab140c4e64621c286bee4db14d7bc113cf"
+    "bytes": 3726030,
+    "sha256": "6020e2b57bbce9c81c47400f5a6dca701acff02ef316c7e48e01e3edf56e3c5f"
   },
   "assets/departure-3.webp": {
     "bytes": 495732,
@@ -336,8 +340,8 @@
     "sha256": "ffc0192a1e8efe1f8a31af1e719e49a300d0fcf1a48adef75f3a4cea3f3ea972"
   },
   "play.css": {
-    "bytes": 117143,
-    "sha256": "547e77071de1f8200b100903c58c76e6602a8148ca8c8cd9018ca415654a36e4"
+    "bytes": 122465,
+    "sha256": "a6b8574782e541e2a88eede82433b731e775259fc68f469b73879cf486b74938"
   },
   "assets/line-arrival.webp": {
     "bytes": 622186,
@@ -356,12 +360,12 @@
     "sha256": "f56fcb1959b91c801f6ef1e91e40b67a08e9d83224c45b871a1fa6d93ba3289e"
   },
   "drive.js": {
-    "bytes": 5271814,
-    "sha256": "656571812c7a337e936c2d58d9ff5674636594667c9933958371ac96efb18617"
+    "bytes": 5285098,
+    "sha256": "1fa701321abf2ad08825455dc992b4a75eb356e472bd6447c6200aa1cae57b34"
   },
   "index.html": {
-    "bytes": 9560,
-    "sha256": "8c4a254a8fccd67a0cf0683b66ed1cc9e295580a75b8132e62ffe48bc48d3f21"
+    "bytes": 9487,
+    "sha256": "e9b8ce093a5905a762a8920308a5ce177b7c10ccbb19ad46a7e99e98ecd25331"
   },
   ".nojekyll": {
     "bytes": 0,
